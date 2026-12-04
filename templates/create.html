@@ -1,0 +1,52 @@
+<html>
+    <head>
+        <title>CREATE ER ACCOUNT</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='create.css')}}">
+    </head>
+    <body>
+        <div class="outer_div">
+        <div class="header_div">
+            <p id="create_p">CREATE ACCOUNT</p>
+        </div>
+        <div class="table_div">
+            <table class="input_table">
+                <tr>
+                    <td><label for="username">USER NAME</label></td>
+                    <td>
+                        <div id="input_div">
+                            <img src="{{url_for('static', filename='person.svg')}}" alt="person"><input type="text" id="user_name" placeholder="eg Shebeli Emperor">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                   <td><label for="password">PASSWORD</label></td>
+                    <td>
+                        <div id="input_div">
+                            <img src="{{url_for('static', filename='pass.svg')}}" alt="pass"><input type="password" id="password" placeholder="**********">
+                        </div>
+                    </td> 
+                    <td><p id="tooglepassword">show</p></td>
+                </tr>
+            </table>
+        </div>
+        <div class="butoon_div">
+            <table class="button_table">
+                <tr>
+                    <td><button id="create">CREATE</button></td>
+                    <td><button id="clear">CLEAR</button></td>
+                </tr>
+            </table>
+        </div>
+        <div class>
+            <p id="response"></p>
+        </div>
+        <div class="create_acc">
+            <p id="login_p"> <a href="/">log in</a></p>
+        </div>
+        <div class="footer_div">
+            <p id="footer_p">ER-EXPENDITURE RECORDER</p>
+        </div>
+        </div>
+        <script src="{{url_for('static', filename='create.js')}}"></script>
+    </body>
+</html>

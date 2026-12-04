@@ -1,0 +1,76 @@
+body{
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin: 0px;
+    background-color: skyblue;
+}
+.outer_div{
+    width: fit-content;
+    height: fit-content;
+    background-color: orangered;
+    border: 10px white solid;
+    border-radius: 4px;
+}
+.header_div{
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin-top: 40px;
+}
+.butoon_div{
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+}
+.footer_div{
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin-top: 70px;
+}
+table{
+    border-collapse: separate;
+    border-spacing: 20px 20px;
+}
+label{
+    padding: 7px;
+}
+button{
+    padding: 7px;
+    background-color: green;
+    border: 3px white solid;
+    font-weight: bolder;
+}
+.create_acc{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.header_div{
+    background-color: white;
+    margin-left: 30px;
+    margin-right: 30px;
+    height: fit-content;
+}
+input{
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    margin-left: 3px;
+    padding: 10px;
+    background-color:grey;
+}
+img{
+    margin-left: 3px;
+}
+#input_div{
+    border: 2px grey;
+    border-radius: 12px;
+    width: fit-content;
+    height: fit-content;
+    background-color: grey;
+}
+::placeholder{
+    color: blue;
+}

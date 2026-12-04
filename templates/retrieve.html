@@ -1,0 +1,47 @@
+<html>
+    <head>
+        <title>RETRIEVE EXPENDITURES</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='retrieve.css')}}">
+    </head>
+    <body>
+    <div class="outer_div">
+        <div class="header_div">
+            <p class="header_p">ER-EXPENDITURE RECORDER</p>
+        </div>
+        <div class="instruct_div">
+            <p class="instruct_p">Retrieve your expenditures</p>
+        </div>
+        <div class="input_div">
+            <label>RETRIEVE BY</label><br>
+            <select>
+                <option>Specific Day</option>
+            </select><br><br>
+            <label>DATE</label><br>
+            <input type="date" id="date">
+            <p id="error"></p>
+        </div>
+        <div class="response_div">
+            <label>DATE:</label><label id="date_">__________</label><br><br>
+            <label>AMOUNT:</label><label id="amount">__________</label><br><br>
+            <label>CATEGORY:</label><label id="category">__________</label><br><br>
+            <label>PLANNED?:</label><label id="plan">__________</label><br>
+        </div>
+        <div class="butoon_div">
+            <table class="button_table">
+                <tr>
+                    <td><button id="process">PROCESS</button></td>
+                    <td><button id="clear">CLEAR</button></td>
+                </tr>
+            </table>
+        </div>
+        <div class="home_div">
+            <a href="/home">Home</a><br><br>
+            <a href="/">Log Out</a>
+        </div>
+        <div class="footer_div">
+            <p id="footer_p">ER-EXPENDITURE RECORDER</p>
+        </div>
+    </div>
+    <script src="{{url_for('static', filename='retrieve.js')}}"></script>
+    </body>
+</html>

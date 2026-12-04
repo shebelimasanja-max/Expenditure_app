@@ -1,0 +1,58 @@
+body{
+    background-color: white;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: 0px;
+}
+.outer_div{
+    width: fit-content;
+    height: fit-content;
+    background-color: orangered;
+    border: 5px white solid;
+    border-radius: 5px;
+}
+.button_div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+table{
+    margin-top: 30px;
+    border-collapse:separate;
+    border-spacing: 20px 0px;
+}
+button{
+    background-color: green;
+    border:3px white solid;
+    padding: 7px;
+    font-weight: bolder;
+}
+.header_div{
+    background-color: rgb(3, 171, 238);
+    height: 90px;
+    margin-left: 2px;
+    margin-right: 2px;
+    margin-top: -35px;
+}
+.header_p{
+    font-size: 40px;
+    margin-right: 30px;
+    margin-left: 30px;
+}
+label,input,select{
+    padding: 7px;
+}
+.footer_div{
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin-top: 50px;
+}
+.instruct_p{
+    font-size: 20px;
+}
+
+a{
+    text-decoration: none;
+}

@@ -1,0 +1,46 @@
+<html>
+    <head>
+        <title>ER-EXPENDITURE RECORDER</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='home.css')}}">
+    </head>
+    <body>
+        <div class="outer_div">
+            <div class="header_div">
+                <p class="header_p">ER-EXPENDITURE RECORDER</p>
+            </div>
+            <div class="instruct_p">
+                <p class="instruct_p">Record your daily expenditures</p>
+            </div>
+            <div class="input_div">
+                <label>DATE</label><br>
+                <input type="date" id="date"><br><br>
+                <label>EXPENDITURE</label><br>
+                <input type="number" id="amount" min="1" step="100" placeholder="Tsh"><br><br>
+                <label>CATEGORY</label><br>
+                <input type="text" id="category" placeholder="clothes"><br><br>
+                <label>PLANNED</label><br>
+                <select id="plan">
+                    <option>YES</option>
+                    <option>NO</option>
+                </select> 
+            </div>
+            <div class="button_div">
+                <table class="button_table">
+                    <tr>
+                        <td><button id="submit">SUBMIT</button></td>
+                        <td><button id="clear">CLEAR</button></td>
+                    </tr>
+                </table>
+            </div>
+            <p id="response"></p>
+            <div class="retrieve_div">
+                <a href="/retrieve">Recorded Expenditures</a><br><br>
+                <a href='/'>Log Out</a>
+            </div>
+            <div class="footer_div">
+                <p id="footer_p">ER-EXPENDITURE RECORDER</p>
+            </div>
+        </div>
+        <script src="{{url_for('static', filename='home.js')}}"></script>
+    </body>
+</html>
