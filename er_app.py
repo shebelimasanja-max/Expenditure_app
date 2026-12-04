@@ -1,8 +1,59 @@
 from flask import Flask,render_template,jsonify,request,url_for,session
 import sqlite3
-import importlib
-import encryption
-importlib.reload(encryption)
+import numpy as np 
+def cryptographic_encryption(password):
+    alphabet='abcdefghijklmnopqrstuvwxyz'
+    statement=password
+    plaintext=statement.upper().strip()
+    plaintextList=[]
+    for i,word in enumerate(plaintext):
+        if len(word)%3==0:
+            pairs=[word[i:i+3] for i in range(0,len(word),3)]
+            plaintextList.extend(pairs)
+        elif len(word)%3==1:
+            word=word+"XZ"
+            pairs=[word[i:i+3] for i in range(0,len(word),3)]
+            plaintextList.extend(pairs)
+        else:
+            word=word+"X"
+            pairs=[word[i:i+3] for i in range(0,len(word),3)]
+            plaintextList.extend(pairs)
+    a=13
+    b=22
+    c=3
+    d=4
+    e=15
+    f=6
+    g=17
+    h=8
+    i=19
+    if (a and b and c and d and e and f and g and h and i)>=0 and(a and b and c and d and e and f and g and h and i)<26:
+        key=np.array([a,b,c,d,e,f,g,h,i]).reshape(3,3)
+    fullCipherList=[]
+    for i,trigraph in enumerate(plaintextList):
+        IndList=[]
+        for j,IndAlpha in enumerate(trigraph):
+            for index,alpha in enumerate(alphabet.upper( )):
+                if alpha==IndAlpha:
+                    IndList.append(index)
+                else:
+                    continue
+        IndList=np.array(IndList).reshape(3,1)
+        output=(np.matmul(key,IndList))%26    
+        cipherlist=[]
+        for num in output:
+            for m,cipher in enumerate(alphabet.upper()):
+                if num==m:
+                    cipherlist.append(cipher)
+                else:
+                    continue
+        fullCipherList.extend(cipherlist)
+
+    CipherText=''
+    for text in fullCipherList:
+        CipherText=CipherText+text
+    return CipherText
+        
 def connect_db():
     connection=sqlite3.connect('database/database.db')
     connection.row_factory=sqlite3.Row
@@ -48,7 +99,7 @@ def login_operations():
     cursor.execute("SELECT * FROM USER_INFO")
     registered_users=cursor.fetchall()
     if len(user_name)>0 and len(password)>0:
-        password=encryption.cryptographic_encryption(password=password)
+        password=cryptographic_encryption(password=password)
         counter=0
         for row in registered_users:
             if (user_name==row[0] and password==row[1]):
@@ -120,7 +171,7 @@ def create_operations() :
     if len((str(user_name)).strip())>0 and len((str(password)).strip())>3:
         connection=connect_db()
         cursor=connection.cursor()
-        password=encryption.cryptographic_encryption(password=password)
+        password=cryptographic_encryption(password=password)
         cursor.execute("""
             INSERT INTO USER_INFO(
             NAME,
