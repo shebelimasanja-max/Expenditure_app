@@ -239,4 +239,5 @@ def retrieve_operation():
 def log_out():
     session.clear()
     return render_template('login.html')
-app.run(debug=False)
+if __name__=="__main__":
+    app.run(debug=False)
