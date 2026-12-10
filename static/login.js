@@ -65,7 +65,7 @@ const hide=document.getElementById('hide_sidebar');
 main.addEventListener('click',function(event){
     event.preventDefault();
     sidebar.style.display='none';
-    main.style.marginLeft="100px";
+    main.style.marginLeft="25px";
 })
 
 icon.addEventListener('click',function(event){
@@ -77,5 +77,10 @@ icon.addEventListener('click',function(event){
 hide.addEventListener('click',function(event){
     event.preventDefault();
     sidebar.style.display='none';
-    main.style.marginLeft="100px";
+    main.style.marginLeft="25px";
+})
+
+document.getElementById('user_name').addEventListener('click',function(event){
+    event.preventDefault();
+    document.getElementById('user_name').style.backgroundColor="grey";
 })
