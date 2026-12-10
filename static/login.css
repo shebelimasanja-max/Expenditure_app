@@ -91,6 +91,7 @@ h3{
     text-align: center;
 }
 #sidebar_svg{
+    position: fixed;
     left: 0px;
     top: 0px;
     margin-left: 0px;

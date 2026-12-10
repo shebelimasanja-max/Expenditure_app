@@ -23,3 +23,10 @@ h3{
 label{
     padding: 7px;
 }
+#log_out_div{
+    display: flex;
+    justify-content: flex-start;
+}
+a{
+    text-decoration: none;
+}
