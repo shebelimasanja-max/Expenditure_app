@@ -68,6 +68,9 @@ img{
     width: fit-content;
     height: fit-content;
     background-color: grey;
+    display: flex;
+    justify-content: baseline;
+    align-items: center;
 }
 ::placeholder{
     color: blue;
