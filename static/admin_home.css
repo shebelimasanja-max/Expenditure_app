@@ -1,0 +1,17 @@
+body{
+    background-color: skyblue;
+    margin: 0px;
+}
+
+div{
+    width: 400px;
+    height: 100vh;
+    background-color: orangered;
+    border-radius: 10px;
+}
+p{
+    text-align: center;
+}
+h3{
+    text-align: center;
+}

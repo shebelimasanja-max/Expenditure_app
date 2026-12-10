@@ -4,6 +4,25 @@
         <link rel="stylesheet" href="{{url_for('static', filename='login.css')}}">
     </head>
     <body id="body">
+            <img src="{{url_for('static',filename='grid-fill.svg')}}" alt="show" id="sidebar_svg"> 
+        <div id="sidebar">
+            <p id="hide_sidebar"><<<</p>
+            <h3>SIDEBAR</h3>
+            <table>
+                <tr>
+                    <td><label>LOGIN AS</label></td>
+                    <td>
+                        <select id="login_role">
+                            <option>REGULAR USER</option>
+                            <option>ADMIN</option>
+                            <option>PARENT</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <div id="main">
         <div class="outer_div">
         <div class="header_div">
             <p id="login_p">LOG IN</p>
@@ -45,6 +64,7 @@
         </div>
         <div class="footer_div">
             <p id="footer_p">ER-EXPENDITURE RECORDER</p>
+        </div>
         </div>
         </div>
         <script src="{{url_for('static', filename='login.js')}}"></script>

@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>ADMIN</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='admin_home.css')}}">
+    </head>
+    <body>
+        <div>
+            <h3>WELCOME ADMIN</h3>
+            <table>
+                <tr>
+                    <td><label>Number of users: </label></td>
+                    <td><label id="users"></label></td>
+                </tr>
+            </table>
+            <p><button id="show">SHOW</button></p>
+        </div>
+        <script src="{{url_for('static', filename='admin_home.js')}}"></script>
+    </body>
+</html>

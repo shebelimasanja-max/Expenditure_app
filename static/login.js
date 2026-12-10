@@ -5,9 +5,11 @@ proceed.addEventListener('click',async function(params) {
     params.preventDefault();
     let userName=document.getElementById('user_name').value;
     let password=document.getElementById('password').value;
+    let user=document.getElementById('login_role').value;
     const data_json={
         "user_name":userName,
-        "password":password
+        "password":password,
+        "user":user
     }
     let response=await fetch('/login_acc',{
         method:['POST'],
@@ -53,4 +55,24 @@ toggle.addEventListener('click',function(event){
     else{
         return
     }
+})
+
+const main=document.getElementById('main');
+const sidebar=document.getElementById('sidebar');
+const icon=document.getElementById('sidebar_svg');
+const hide=document.getElementById('hide_sidebar');
+
+main.addEventListener('click',function(event){
+    event.preventDefault();
+    sidebar.style.display='none';
+})
+
+icon.addEventListener('click',function(event){
+    event.preventDefault();
+    sidebar.style.display='block';
+})
+
+hide.addEventListener('click',function(event){
+    event.preventDefault();
+    sidebar.style.display='none';
 })

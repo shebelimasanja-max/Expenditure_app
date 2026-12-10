@@ -93,36 +93,56 @@ def login_operations():
     data=request.get_json()
     user_name=str(data.get('user_name')).strip()
     password=str(data.get('password')).strip()
-
+    user_lore=str(data.get('user'))
     connection=connect_db()
     cursor=connection.cursor()
     cursor.execute("SELECT * FROM USER_INFO")
     registered_users=cursor.fetchall()
-    if len(user_name)>0 and len(password)>0:
-        password=cryptographic_encryption(password=password)
-        counter=0
-        for row in registered_users:
-            if (user_name==row[0] and password==row[1]):
-                counter+=1
-                break
-        if counter==1:
-            session["username"]=user_name
-            return jsonify({
-                "success":True,
-                "redirect_url":url_for('home')
-            })
+    if user_lore=="REGULAR USER":
+        if len(user_name)>0 and len(password)>0:
+            password=cryptographic_encryption(password=password)
+            counter=0
+            for row in registered_users:
+                if (user_name==row[0] and password==row[1]):
+                    counter+=1
+                    break
+            if counter==1:
+                session["username"]=user_name
+                return jsonify({
+                    "success":True,
+                    "redirect_url":url_for('home')
+                })
+            else:
+                message="Incorrect particulars"
+                return jsonify({
+                    "success":False,
+                    "message":message
+                })
         else:
-            message="Incorrect particulars"
+            message="Please FILL all fields"
             return jsonify({
                 "success":False,
                 "message":message
-            })
-    else:
-        message="Please FILL all fields"
-        return jsonify({
-            "success":False,
-            "message":message
-        })     
+            }) 
+    elif user_lore=="ADMIN":
+            if len(user_name)>0 and len(password)>0:
+                if user_name=="SHEBELI" and password=="shebby@100":
+                    return jsonify({
+                        "success":True,
+                        "redirect_url":url_for('admin_page')
+                    })
+                else:
+                    message="Incorrect particulars"
+                    return jsonify({
+                        "success":False,
+                        "message":message
+                    })
+            else:
+                message="Please FILL all fields"
+                return jsonify({
+                    "success":False,
+                    "message":message
+                }) 
 
 @app.route('/home')
 def home():
@@ -234,7 +254,22 @@ def retrieve_operation():
             "category":"________",
             "plan":"________"
         })
-    
+
+@app.route('/admin_page')
+def admin_page():
+    return render_template('admin_home.html')
+@app.route('/admin',methods=["GET"])
+def admin():
+    connection=connect_db()
+    cursor=connection.cursor()
+    cursor.execute("""
+    SELECT COUNT(*)
+    FROM USER_INFO
+    """)
+    Number=cursor.fetchone()[0]
+    return jsonify({
+        "Number":Number
+    })
 @app.route('/log_out')
 def log_out():
     session.clear()
