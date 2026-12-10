@@ -65,14 +65,17 @@ const hide=document.getElementById('hide_sidebar');
 main.addEventListener('click',function(event){
     event.preventDefault();
     sidebar.style.display='none';
+    main.style.marginLeft="100px";
 })
 
 icon.addEventListener('click',function(event){
     event.preventDefault();
     sidebar.style.display='block';
+    main.style.marginLeft="322px";
 })
 
 hide.addEventListener('click',function(event){
     event.preventDefault();
     sidebar.style.display='none';
+    main.style.marginLeft="100px";
 })
