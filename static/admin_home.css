@@ -9,9 +9,17 @@ div{
     background-color: orangered;
     border-radius: 10px;
 }
+table{
+    border-collapse: separate;
+    border-spacing: 30px 30px;
+    margin: 0px;
+}
 p{
     text-align: center;
 }
 h3{
     text-align: center;
+}
+label{
+    padding: 7px;
 }

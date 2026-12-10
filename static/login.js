@@ -61,13 +61,6 @@ const main=document.getElementById('main');
 const sidebar=document.getElementById('sidebar');
 const icon=document.getElementById('sidebar_svg');
 const hide=document.getElementById('hide_sidebar');
-
-main.addEventListener('click',function(event){
-    event.preventDefault();
-    sidebar.style.display='none';
-    main.style.marginLeft="25px";
-})
-
 icon.addEventListener('click',function(event){
     event.preventDefault();
     sidebar.style.display='block';

@@ -64,6 +64,7 @@ cursor=connection.cursor()
 cursor.execute("""
     CREATE TABLE IF NOT EXISTS USER_INFO(
     NAME TEXT NOT NULL UNIQUE,
+    GENDER TEXT NOT NULL,
     PASSWORD TEXT  NOT NULL UNIQUE
     )
     """)
@@ -103,7 +104,7 @@ def login_operations():
             password=cryptographic_encryption(password=password)
             counter=0
             for row in registered_users:
-                if (user_name==row[0] and password==row[1]):
+                if (user_name==row[0] and password==row[-1]):
                     counter+=1
                     break
             if counter==1:
@@ -179,6 +180,7 @@ def record_operations():
     return jsonify({
         "message":message
     })
+
 @app.route('/create')
 def create():
     return render_template('create.html')
@@ -188,6 +190,7 @@ def create_operations() :
     data=request.get_json()
     user_name=data.get('user_name')
     password=data.get('password')
+    gender=data.get('gender')
     if len((str(user_name)).strip())>0 and len((str(password)).strip())>3:
         connection=connect_db()
         cursor=connection.cursor()
@@ -195,10 +198,11 @@ def create_operations() :
         cursor.execute("""
             INSERT INTO USER_INFO(
             NAME,
+            GENDER,
             PASSWORD
             )
-            VALUES(?,?)
-            """,(user_name,password))
+            VALUES(?,?,?)
+            """,(user_name,gender,password))
         connection.commit()
         message="Successfully created account"
     elif len((str(user_name)).strip())==0 or len((str(password)).strip())==0:
@@ -267,8 +271,22 @@ def admin():
     FROM USER_INFO
     """)
     Number=cursor.fetchone()[0]
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM USER_INFO
+        WHERE GENDER=?
+        """,("MALE",))
+    Nmale=cursor.fetchone()[0]
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM USER_INFO
+        WHERE GENDER=?
+        """,("FEMALE",))
+    Nfemale=cursor.fetchone()[0]
     return jsonify({
-        "Number":Number
+        "Number":Number,
+        "Nmale":Nmale,
+        "Nfemale":Nfemale
     })
 @app.route('/log_out')
 def log_out():

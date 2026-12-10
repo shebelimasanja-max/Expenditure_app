@@ -5,9 +5,11 @@ create.addEventListener('click',async function(params) {
     params.preventDefault();
     let userName=document.getElementById('user_name').value;
     let password=document.getElementById('password').value;
+    let gender=document.getElementById('gender').value;
     const data_json={
         "user_name":userName,
-        "password":password
+        "password":password,
+        "gender":gender
     }
     let response=await fetch('/create_acc',{
         method:['POST'],
