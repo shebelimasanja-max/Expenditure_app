@@ -49,3 +49,7 @@ toggle.addEventListener('click',function(event){
         return
     }
 })
+document.getElementById('user_name').addEventListener('click',function(event){
+    event.preventDefault();
+    document.getElementById('user_name').style.backgroundColor="grey";
+})
